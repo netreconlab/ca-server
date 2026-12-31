@@ -120,7 +120,7 @@ Not affected. Nothing here syncs, queues, or retries. A failed image build leave
 ## Impact
 
 - **API and compatibility:** none intended. Routes, models, the SQLite schema, and the PEM form are unchanged, except the S5 case above.
-- **Security and privacy:** 12 fewer packages in the image. CA key handling is unchanged.
+- **Security and privacy:** 12 fewer packages in the lock. Eight leave the image; `requests`, `certifi`, `charset-normalizer`, and `urllib3` stay because Poetry, which is installed into `/app/venv` and shipped, depends on them (see "Follow-ups noticed"). CA key handling is unchanged.
 - **Dependencies:** 7 direct removed, pydantic declared (S1); 2 bounds raised (S4, S5); pytest and httpx added as dev dependencies (S3).
 
 ## Test plan
