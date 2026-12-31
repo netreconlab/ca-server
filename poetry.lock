@@ -679,17 +679,21 @@ files = [
 
 [[package]]
 name = "peewee"
-version = "3.19.0"
+version = "4.5.5"
 description = "a little orm"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "peewee-3.19.0-py3-none-any.whl", hash = "sha256:de220b94766e6008c466e00ce4ba5299b9a832117d9eb36d45d0062f3cfd7417"},
-    {file = "peewee-3.19.0.tar.gz", hash = "sha256:f88292a6f0d7b906cb26bca9c8599b8f4d8920ebd36124400d0cbaaaf915511f"},
+    {file = "peewee-4.5.5-py3-none-any.whl", hash = "sha256:d6afbc403a1eef3255aa84ce048758287585f0a167735ba8de381ee7a67f17ff"},
+    {file = "peewee-4.5.5.tar.gz", hash = "sha256:87e5b50d73371ce4da89a80828b65ec062292ca7336eb3d44f93d3127c739535"},
 ]
 
 [package.extras]
+aiomysql = ["aiomysql", "greenlet"]
+aiosqlite = ["aiosqlite", "greenlet"]
+asyncpg = ["asyncpg", "greenlet"]
+cysqlite = ["cysqlite (>=0.3.5)"]
 mysql = ["pymysql"]
 postgres = ["psycopg2-binary"]
 psycopg3 = ["psycopg[binary]"]
@@ -1024,4 +1028,4 @@ standard = ["httptools (>=0.8.0)", "python-dotenv (>=0.13)", "pyyaml (>=5.1)", "
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "b9aa3338b1f84df014c33a23ae75ed36a3137af4e8f76869f0d0c0ccde55c736"
+content-hash = "6218e6201a6bc6b6d4f27ff7bd068747150665a85431e2bda3dc98e61248c563"
