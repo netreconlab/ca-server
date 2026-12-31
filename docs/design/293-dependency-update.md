@@ -93,7 +93,7 @@ Expected lock diff:
 - Fixtures: a CA key and root certificate generated in the test, a temporary SQLite file, and a temporary `CA_SERVER_CA_DIRECTORY`, set in the environment before `server.main` is imported, because `crud.py` builds the `CA` at import.
 - Characterization tests for every route (`/`, `/health`, the root certificate, app-user and certificate CRUD): success, 400, and 404, with response bodies pinned, including the URL-encoded PEM form.
 - Correctness tests: the issued certificate verifies against the CA public key; its subject equals the CSR's and its issuer the CA's; validity is 365 days; `sanitize_cert` and the CSR decoding in `generate_cert` reverse each other.
-- The CI job YAML goes in the PR description; a maintainer adds it.
+- The CI job YAML goes in the PR description; a maintainer adds it. It includes an import check on the built image: a single-platform build with `load: true` (the multi-platform build in `build.yml` is not loaded into the runner's Docker), then `docker run --rm <image> /app/venv/bin/python -c "import server.schemas"`. `server/schemas.py` imports only `peewee` and `pydantic`, so it loads without the CA key. This covers the `pydantic.v1` redirect on every PR, including #291's 3.15 image; serialization still needs the tests.
 
 ### S2 (#299): remove the pydantic v1 shim from `server/schemas.py`
 
