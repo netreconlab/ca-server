@@ -94,9 +94,7 @@ docker-compose up
 - New dependencies go in `pyproject.toml` with a version bound, with `poetry.lock` updated.
 - Dependabot checks `pip`, GitHub Actions, and Docker weekly.
 - Secrets and private keys never go in source or committed files.
-- Maintainers should check these committed files for keys, secrets, or real data:
-  `.env`, `server/ca/private/cakey.pem`, `server/dbs/appdb.sqlite`, `server/ca/csrs/`.
-  TODO: are they test fixtures only? If the key has been used for real certificates, should it be replaced?
+- Keys, certificates, CSRs, and databases under `server/ca/` and `server/dbs/` are runtime data; do not add or change them in a pull request.
 
 ## Pull requests and commits
 
