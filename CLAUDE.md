@@ -115,9 +115,8 @@ Pull request titles follow
 
 ## Quirks and gotchas
 
-- No route checks who is calling. Anyone who can reach the server can get a CSR signed, and list or delete users and certificates.
-  TODO: what is meant to restrict access (network, proxy)?
-- `certificateId` from the request is used unchecked in the CSR file path in `crud.py`. Treat changes there as security-sensitive.
+- Treat route access, CSR handling in `crud.py`, and any file path built from request data as security-sensitive.
+  TODO: record the intended access controls where only maintainers can read them, not in this file.
 - The root certificate prefix is read from `CA_SERVER_ROOT_CERTIFICATE_PREFIX` in `main.py`, but the README and `docker-compose.yml` set `CA_SERVER_ROUTE_ROOT_CERTIFICATE_PREFIX`.
 - `CA_SERVER_ROUNDS` is read in `crud.py` but not used.
 - Signed certificates are valid for 365 days; a comment in `cert.py` says 60.
