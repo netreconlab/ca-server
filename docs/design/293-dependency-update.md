@@ -74,7 +74,7 @@ cryptography = ">=46.0.5,<51.0.0"
 pydantic = "^2.14.4"
 ```
 
-A person regenerates the lock on the S1 branch with Poetry 2.x and Python 3.14:
+The lock must match what these commands produce with Poetry 2.x and Python 3.14 (see Q2 for how it was produced):
 
 ```shell
 poetry lock
@@ -140,7 +140,7 @@ Not affected. Nothing here syncs, queues, or retries. A failed image build leave
 | Q | Decision |
 |---|---|
 | 1 | S1 goes before the tests, with a recorded smoke check. |
-| 2 | A person regenerates the lock locally and pushes it to the S1 branch. |
+| 2 | A person regenerates the lock locally and pushes it to the S1 branch. Revised for S1 at the maintainer's request: Relay edited the lock, removing the 12 entries and rebuilding the 5 moved ones from PyPI's file lists, with `content-hash` recomputed by Poetry's method (checked against the previous hash). Running `poetry lock` on the branch should leave the file unchanged apart from the header line. |
 | 3 | Keep `python-dotenv`. |
 | 4 | The 3.15 base image stays in #291, rebased after S1. |
 | 5 | No backport to `0.3.14` in this epic. |
