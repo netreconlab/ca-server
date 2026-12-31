@@ -125,7 +125,7 @@ Not affected. Nothing here syncs, queues, or retries. A failed image build leave
 
 ## Test plan
 
-- **S1:** CI `docker` build on `python:3.14-slim` for amd64 and arm64; a smoke check run by a person and recorded in the PR (start the server, `GET /health`, register a user, `POST` one CSR, `GET` the root certificate); #291's rebased build is the Python 3.15 check.
+- **S1:** CI `docker` build on `python:3.14-slim` for amd64 and arm64; a smoke check run by a person and recorded in the PR (start the server, `GET /health`, `GET /openapi.json`, register a user, `POST` one CSR, `GET` the root certificate); #291's rebased build is the Python 3.15 check.
 - **S2, S4, S5:** S3's tests pass with no test edited.
 - **S3:** the new tests pass on `main`. A failing new test is a wrong test.
 
